@@ -83,3 +83,36 @@ summaryLength = 10
         name = "RSS"
         url = "/uk/index.xml"
         weight = 3
+
+  [languages.ru]
+    languageName = "RU"
+    languageCode = "ru"
+    weight = 3
+    title = "Cyber Lieutenant"
+    copyright = "© 2026 Cyber Lieutenant. Все права защищены."
+    [languages.ru.params]
+      subtitle = "Миссии ветерана, который начал изучать кибербезопасность с нуля в 39"
+      keywords = ""
+      menuMore = "Ещё"
+      readMore = "Читать дальше"
+      readOtherPosts = "Другие миссии"
+      [languages.ru.params.logo]
+        logoText = "CY:Lt"
+        logoHomeLink = "/ru/"
+
+    [languages.ru.menu]
+      [[languages.ru.menu.main]]
+        identifier = "about"
+        name = "Обо мне"
+        url = "/ru/about/"
+        weight = 1
+      [[languages.ru.menu.main]]
+        identifier = "route"
+        name = "Маршрут"
+        url = "/ru/route/"
+        weight = 2
+      [[languages.ru.menu.main]]
+        identifier = "rss"
+        name = "RSS"
+        url = "/ru/index.xml"
+        weight = 3
