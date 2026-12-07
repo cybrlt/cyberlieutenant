@@ -6,3 +6,8 @@ resources/_gen/
 # local backups / OS junk
 *.bak
 .DS_Store
+
+# Cloudflare / wrangler
+.wrangler/
+node_modules/
+hugo

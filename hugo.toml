@@ -1,4 +1,4 @@
-baseURL = "https://cyberlieutenant.pages.dev/"
+baseURL = "/"
 languageCode = "en-us"
 theme = "terminal"
 defaultContentLanguage = "en"
