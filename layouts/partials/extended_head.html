@@ -350,7 +350,6 @@ body, code, pre {
 <style>
 /* tablet + mobile keep their original static images */
 @media (max-width: 600px) {
-  .header__logo::after { animation: none !important; background-position: center !important; background-size: cover !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .header__logo::after { animation: none !important; }
@@ -471,4 +470,69 @@ body, code, pre {
 </style>
 <style>
 .lang-switch > * + *::before { display: inline-block; text-decoration: none; }
+</style>
+
+<style>
+/* ===== UNIFIED HEADER (all screen sizes) =====
+   One layout everywhere: logo block + stripe strip filling the rest of the row,
+   lieutenant walking. Everything scales from one number: --h (logo height). */
+.header__inner { flex-direction: row !important; align-items: center !important; }
+.header__logo {
+  --h: clamp(48px, 9vw, 73px);
+  display: flex !important;
+  flex: 1 1 auto;
+  align-items: stretch !important;
+  gap: 0 !important;
+  min-width: 0;
+}
+.header__logo .logo {
+  box-sizing: border-box;
+  height: var(--h) !important;
+  width: calc(var(--h) * 2.767) !important;
+  font-size: calc(var(--h) * 1.205) !important;
+  letter-spacing: calc(var(--h) * 0.0137) !important;
+  padding: calc(var(--h) * 0.19) calc(var(--h) * 0.082) 0 calc(var(--h) * 0.055) !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 0 !important;
+  white-space: nowrap;
+}
+.header__logo::after {
+  display: block !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  height: auto !important;
+  min-width: 60px;
+  margin-left: calc(var(--h) * 0.12);
+  background-image: url('{{ $ltimg }}'), url('{{ $strip }}') !important;
+  background-size: auto 100%, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: 0% 100%, center;
+  animation: lt-patrol 26s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) { .header__logo::after { animation: none !important; } }
+
+/* No burger: the menu is short, so it is always shown and wraps if needed */
+.menu--mobile { display: none !important; }
+.navigation-menu__inner.menu--desktop {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  column-gap: 22px;
+  row-gap: 10px;
+  margin-top: 14px;
+  width: 100%;
+}
+.navigation-menu__inner > li { margin: 0 !important; }
+.lang-switch { margin-left: auto !important; }
+.tag-filter { margin-left: 0 !important; }
+@media (max-width: 600px) {
+  .navigation-menu__inner.menu--desktop { column-gap: 16px; }
+}
+
+/* Footer: allow wrapping so nothing runs off small screens */
+.footer .copyright span { white-space: normal !important; }
+.footer .copyright { row-gap: 6px; }
 </style>

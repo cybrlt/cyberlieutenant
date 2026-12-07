@@ -23,7 +23,7 @@ summaryLength = 10
     languageName = "EN"
     weight = 1
     title = "Cyber Lieutenant"
-    copyright = "© 2026 Cyber Lieutenant. All rights reserved."
+    copyright = "© 2026 Cyber Lieutenant"
     [languages.en.params]
       homeTitle = "Cyber Lieutenant — Learning Penetration Testing from Zero"
       description = "A Ukrainian veteran's learning-in-public blog: from zero to penetration tester. Study plan, TryHackMe and Hack The Box writeups, eJPT and OSCP preparation."
@@ -60,7 +60,7 @@ summaryLength = 10
     languageCode = "uk-UA"
     weight = 2
     title = "Cyber Lieutenant"
-    copyright = "© 2026 Cyber Lieutenant. Усі права захищено."
+    copyright = "© 2026 Cyber Lieutenant"
     [languages.uk.params]
       homeTitle = "Cyber Lieutenant — Пентестинг з нуля"
       description = "Блог українського ветерана, який вчиться публічно: від нуля до пентестера. План навчання, розбори TryHackMe та Hack The Box, підготовка до eJPT і OSCP."
@@ -97,7 +97,7 @@ summaryLength = 10
     languageCode = "ru"
     weight = 3
     title = "Cyber Lieutenant"
-    copyright = "© 2026 Cyber Lieutenant. Все права защищены."
+    copyright = "© 2026 Cyber Lieutenant"
     [languages.ru.params]
       homeTitle = "Cyber Lieutenant — Пентест с нуля"
       description = "Блог украинского ветерана, который учится публично: от нуля до пентестера. План обучения, разборы TryHackMe и Hack The Box, подготовка к eJPT и OSCP."
