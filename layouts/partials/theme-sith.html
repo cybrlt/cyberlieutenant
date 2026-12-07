@@ -1,0 +1,34 @@
+<style>
+/* ===== SITH variant: black + lightsaber red =====
+   switch off: set themeVariant = "default" in hugo.toml */
+:root {
+  --background: #080809 !important;
+  --foreground: #d6d6d6 !important;
+  --accent: #e10800 !important;
+}
+::selection { background: #e10800; color: #080809; }
+
+/* logo block glows like a blade */
+.header__logo .logo {
+  box-shadow: 0 0 6px rgba(255, 40, 20, 0.9), 0 0 22px rgba(225, 8, 0, 0.55);
+}
+.header__logo::after {
+  background-image: url('/images/sith/lieutenant.png'), url('/images/sith/stripes.png') !important;
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .header__logo::after { background-image: url('/images/sith/eye-tablet.png') !important; }
+}
+@media (max-width: 600px) {
+  .header__logo::after { background-image: url('/images/sith/eye-mobile.png') !important; }
+}
+
+/* green leftovers -> red */
+.preview-item:not(:last-child),
+.post:not(:last-of-type) { border-bottom-color: rgba(225, 8, 0, 0.3) !important; }
+.related-divider { background-color: rgba(225, 8, 0, 0.3) !important; }
+.tag-filter-list { border-color: rgba(225, 8, 0, 0.45) !important; }
+
+/* subtle saber glow on titles */
+h1, .post-title a { text-shadow: 0 0 10px rgba(225, 8, 0, 0.35); }
+.post-title a:hover, .navigation-menu__inner a:hover, .read-more:hover { color: #ffffff !important; }
+</style>

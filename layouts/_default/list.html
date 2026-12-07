@@ -1,0 +1,45 @@
+{{ define "main" }}
+  {{ with .Content }}
+    <div class="index-content">
+      {{ . }}
+    </div>
+  {{ end }}
+  <div class="posts">
+    {{ range .Paginator.Pages }}
+      <article class="post on-list" style="display:flex; gap:20px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--accent);">
+        <div style="min-width:110px; font-size:0.85rem; opacity:0.8;">
+          {{- if .Date -}}
+            <div>{{ .Date.Format "2006.01.02" }}</div>
+          {{- end -}}
+          {{ if .Params.tags }}
+            <div style="margin-top:6px;">
+              {{ range .Params.tags }}
+                <div><a href="{{ (urlize (printf "tags/%s/" . )) | absLangURL }}" style="color:var(--accent);">#{{ . }}</a></div>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+        <div style="flex:1;">
+          <h2 class="post-title" style="margin:0 0 6px 0;">
+            <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+          </h2>
+          <div class="post-content" style="margin:0;">
+            {{ if .Params.showFullContent }}
+              {{ .Content }}
+            {{ else if .Description }}
+              <p>{{ .Description | markdownify }}</p>
+            {{ else }}
+              {{ .Summary }}
+            {{ end }}
+          </div>
+          {{ if not .Params.showFullContent }}
+            <div>
+              <a class="read-more button inline" href="{{ .RelPermalink }}">[{{ $.Site.Params.ReadMore }}]</a>
+            </div>
+          {{ end }}
+        </div>
+      </article>
+    {{ end }}
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}

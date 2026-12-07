@@ -1,0 +1,13 @@
+<div class="related-posts">
+  <hr class="related-divider" />
+  {{ $currentPage := . }}
+  {{ $related := where .Site.RegularPages "Type" "posts" }}
+  {{ $related = $related | complement (slice $currentPage) }}
+  {{ $related = shuffle $related }}
+  {{ $related = first 5 $related }}
+  <ul class="related-list">
+    {{ range $related }}
+      <li><a href="{{ .Permalink }}">{{ .Title | markdownify }}</a></li>
+    {{ end }}
+  </ul>
+</div>

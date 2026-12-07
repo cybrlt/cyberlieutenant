@@ -1,0 +1,85 @@
+baseURL = "https://cyberlieutenant.pages.dev/"
+languageCode = "en-us"
+theme = "terminal"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+pagination.pagerSize = 5
+summaryLength = 10
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  contentTypeName = "posts"
+  showMenuItems = 3
+  fullWidthTheme = false
+  centerTheme = true
+  githubUser = "cybrlt"
+  # "maroon" = black + maroon, "sith" = black + red, "default" = original green
+  themeVariant = "maroon"
+
+[languages]
+  [languages.en]
+    languageName = "EN"
+    weight = 1
+    title = "Cyber Lieutenant"
+    copyright = "© 2026 Cyber Lieutenant. All rights reserved."
+    [languages.en.params]
+      subtitle = "Missions from a veteran who started learning cybersecurity from zero at 39"
+      keywords = ""
+      menuMore = "Show more"
+      readMore = "Read more"
+      readOtherPosts = "Read other missions"
+      [languages.en.params.logo]
+        logoText = "CY:Lt"
+        logoHomeLink = "/"
+
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        identifier = "about"
+        name = "About"
+        url = "/about/"
+        weight = 1
+      [[languages.en.menu.main]]
+        identifier = "route"
+        name = "Route"
+        url = "/route/"
+        weight = 2
+      [[languages.en.menu.main]]
+        identifier = "rss"
+        name = "RSS"
+        url = "/index.xml"
+        weight = 3
+
+  [languages.uk]
+    languageName = "UA"
+    languageCode = "uk-UA"
+    weight = 2
+    title = "Cyber Lieutenant"
+    copyright = "© 2026 Cyber Lieutenant. Усі права захищено."
+    [languages.uk.params]
+      subtitle = "Місії ветерана, який почав вивчати кібербезпеку з нуля у 39"
+      keywords = ""
+      menuMore = "Ще"
+      readMore = "Читати далі"
+      readOtherPosts = "Інші місії"
+      [languages.uk.params.logo]
+        logoText = "CY:Lt"
+        logoHomeLink = "/uk/"
+
+    [languages.uk.menu]
+      [[languages.uk.menu.main]]
+        identifier = "about"
+        name = "Про мене"
+        url = "/uk/about/"
+        weight = 1
+      [[languages.uk.menu.main]]
+        identifier = "route"
+        name = "Маршрут"
+        url = "/uk/route/"
+        weight = 2
+      [[languages.uk.menu.main]]
+        identifier = "rss"
+        name = "RSS"
+        url = "/uk/index.xml"
+        weight = 3

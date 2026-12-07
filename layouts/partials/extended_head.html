@@ -1,0 +1,435 @@
+{{- $v := site.Params.themeVariant -}}{{- $sith := or (eq $v "sith") (eq $v "maroon") -}}{{- $dir := cond (eq $v "maroon") "maroon" "sith" -}}
+<link rel="icon" type="image/png" href="{{ if $sith }}/images/{{ $dir }}/favicon.png?v=4{{ else }}/favicon.png?v=2{{ end }}">
+<link rel="apple-touch-icon" href="{{ if $sith }}/images/{{ $dir }}/apple-touch-icon.png?v=4{{ else }}/apple-touch-icon.png?v=2{{ end }}">
+<style>
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono/WOFF2/IoskeleyMono-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
+:root {
+  --background: #2a2d2f !important;
+  --foreground: #d5d8da !important;
+  --accent: #2ecc8f !important;
+}
+
+body, code, pre {
+  font-family: 'Ioskeley Mono', monospace !important;
+}
+
+.header__logo .logo {
+  font-size: 2.8rem !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 10px 9px !important;
+}
+
+.header__logo::after {
+  /* layer 1: the lieutenant (transparent PNG), layer 2: the barcode stripes */
+  background-image: url('/images/lieutenant.png'), url('/images/stripes.png') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-size: auto 100%, cover !important;
+  background-position: 0% 100%, center;
+  animation: lt-patrol 26s ease-in-out infinite alternate;
+}
+@keyframes lt-patrol {
+  from { background-position: 0% 100%, center; }
+  to   { background-position: 100% 100%, center; }
+}
+
+.post-title,
+.post-title::after {
+  border-bottom: none !important;
+  content: none !important;
+  padding-bottom: 0 !important;
+}
+
+.post:not(:last-of-type) {
+  border-bottom: none !important;
+}
+
+.preview-item:not(:last-child),
+.post:not(:last-of-type) {
+  border-bottom: 1px solid rgba(46, 204, 143, 0.25) !important;
+  padding-bottom: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+.preview-item {
+  display: flex;
+  gap: 20px;
+}
+.preview-meta {
+  min-width: 110px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.preview-tags {
+  margin-top: 6px;
+}
+.preview-tags a {
+  color: var(--accent) !important;
+}
+.preview-body {
+  flex: 1;
+}
+.preview-body h2.post-title {
+  margin: 0 0 6px 0 !important;
+}
+
+.related-divider {
+  border: none;
+  height: 1px;
+  background-color: rgba(46, 204, 143, 0.25);
+  margin: 30px 0 20px 0;
+}
+.related-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.related-list li {
+  margin-bottom: 8px;
+}
+
+/* Nav links hover */
+.navigation-menu__inner a {
+  text-decoration: underline;
+  color: var(--accent);
+  transition: color 0.15s ease;
+}
+.navigation-menu__inner a:hover {
+  text-decoration: none !important;
+  color: #e8e8e8 !important;
+}
+
+/* Post titles hover with mirrored underline */
+.post-title a {
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.post-title a:hover {
+  color: #e8e8e8 !important;
+  border-bottom: 1px solid #e8e8e8 !important;
+  font-weight: 700 !important;
+}
+
+/* Read more hover */
+.read-more {
+  color: var(--accent) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.read-more:hover {
+  color: #e8e8e8 !important;
+  border-bottom: 1px solid #e8e8e8 !important;
+}
+
+/* Related posts list hover */
+.related-list a {
+  color: var(--foreground);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.related-list a:hover {
+  color: #e8e8e8 !important;
+  border-bottom: 1px solid #e8e8e8 !important;
+  font-weight: 700;
+}
+
+/* Tag filter dropdown - now a proper nav item */
+.tag-filter {
+  position: relative;
+}
+.tag-filter summary {
+  cursor: pointer;
+  color: var(--accent);
+  list-style: none;
+  font-size: inherit;
+}
+.tag-filter summary::-webkit-details-marker {
+  display: none;
+}
+.tag-filter-list {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 10px;
+  border: 1px solid rgba(46, 204, 143, 0.4);
+  background: var(--background);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 140px;
+}
+.tag-filter-list li {
+  margin-bottom: 6px;
+}
+.tag-filter-list a {
+  color: var(--foreground) !important;
+  text-decoration: none !important;
+}
+.tag-filter-list a:hover {
+  color: var(--accent) !important;
+}
+
+@media (max-width: 600px) {
+  .header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header__logo .logo {
+    font-size: 1.6rem !important;
+    letter-spacing: 0px !important;
+    padding: 6px 5px !important;
+    white-space: nowrap;
+  }
+
+  .header__logo::after {
+    display: block;
+    width: 60px !important;
+    height: 40px !important;
+    background-image: url('/images/eye-mobile.png') !important;
+    background-size: cover !important;
+    flex-shrink: 0;
+  }
+
+  .menu--mobile {
+    display: none !important;
+  }
+
+  .navigation-menu__inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 15px;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .navigation-menu__inner > li {
+    margin: 0 !important;
+  }
+
+  .preview-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .preview-meta {
+    min-width: unset;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .preview-tags {
+    margin-top: 0;
+    display: flex;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header__logo .logo {
+    font-size: 1.6rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0px !important;
+    padding: 8px 5px !important;
+    white-space: nowrap;
+  }
+
+  .header__logo::after {
+    display: block;
+    width: 80px !important;
+    height: 50px !important;
+    background-image: url('/images/eye-tablet.png') !important;
+    background-size: cover !important;
+    flex-shrink: 0;
+  }
+}
+</style>
+<style>
+.tag-filter {
+  margin-left: auto !important;
+}
+
+@media (max-width: 600px) {
+  .tag-filter {
+    margin-left: auto !important;
+  }
+}
+</style>
+<style>
+@media (max-width: 600px) {
+  .navigation-menu__inner {
+    flex-wrap: nowrap !important;
+  }
+
+  .tag-filter {
+    margin-left: auto !important;
+  }
+
+  .tag-filter summary {
+    font-size: 0.8em !important;
+  }
+}
+
+@media (min-width: 601px) {
+  .tag-filter summary {
+    font-size: 0.8em !important;
+  }
+}
+</style>
+<style>
+@media (min-width: 601px) and (max-width: 1024px) {
+  .header__logo::after {
+    background-image: url('/images/eye-tablet.png') !important;
+  }
+}
+</style>
+
+<style>
+/* tablet + mobile keep their original static images */
+@media (max-width: 1024px) {
+  .header__logo::after { animation: none !important; background-position: center !important; background-size: cover !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header__logo::after { animation: none !important; }
+}
+/* EN / UA switcher */
+.lang-switch { display: flex; gap: 6px; align-items: center; font-size: 0.8em; }
+.lang-switch > * + *::before { content: "/"; margin-right: 6px; opacity: 0.5; color: var(--foreground); }
+.lang-switch .lang-current { color: var(--foreground); font-weight: 700; }
+.lang-switch a { color: var(--accent); }
+.tag-filter { margin-left: 0 !important; }
+.lang-switch { margin-left: auto; }
+/* footer links */
+.footer .copyright a { color: var(--accent); }
+</style>
+
+{{ if or (eq site.Params.themeVariant "sith") (eq site.Params.themeVariant "maroon") }}{{ partial "theme-sith.html" . }}{{ end }}
+<style>
+/* CYBR Lt: keep "Lt" mixed-case, centre caps optically inside the red block */
+.header__logo .logo {
+  text-transform: none !important;
+  line-height: 1 !important;
+  text-box: trim-both cap alphabetic;
+  padding: 14px 14px !important;
+}
+@media (max-width: 1024px) {
+  .header__logo .logo { padding: 10px 10px !important; }
+}
+</style>
+<style>
+/* CY Lt: same block size as before (202x73 on desktop), letters scaled up to fill it */
+@media (min-width: 1025px) {
+  .header__logo .logo {
+    box-sizing: border-box;
+    width: 202px;
+    height: 73px;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px !important;
+    padding: 8px 0 0 0 !important;   /* optical centring for Oxanium caps */
+  }
+}
+@media (max-width: 1024px) {
+  .header__logo .logo { font-size: 2.1rem !important; padding: 9px 10px 5px !important; }
+}
+</style>
+<style>
+/* Logo font: Teko SemiBold (SIL OFL 1.1), self-hosted */
+@font-face {
+  font-family: 'Teko';
+  src: url('/fonts/Teko/teko-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+.header__logo .logo {
+  font-family: 'Teko', 'Ioskeley Mono', monospace !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+}
+@media (min-width: 1025px) {
+  .header__logo .logo { font-size: 88px !important; padding: 12px 0 0 0 !important; }
+}
+@media (max-width: 1024px) {
+  .header__logo .logo { font-size: 2.8rem !important; letter-spacing: 0.5px !important; }
+}
+</style>
+<style>
+/* Teko optical centring (measured): nudge down 2px, left 1px */
+@media (min-width: 1025px) {
+  .header__logo .logo { padding: 14px 2px 0 0 !important; }
+}
+</style>
+<style>
+/* CY:Lt: side margins = top/bottom margins, parts spread across the block */
+@media (min-width: 1025px) {
+  .header__logo .logo { justify-content: space-between !important; padding: 14px 10px 0 10px !important; }
+}
+@media (max-width: 1024px) {
+  .header__logo .logo { gap: 4px; }
+}
+</style>
+<style>
+@media (min-width: 1025px) {
+  .header__logo .logo { padding: 14px 6px 0 4px !important; }
+}
+</style>
+
+{{ if eq site.Params.themeVariant "maroon" }}{{ partial "theme-maroon.html" . }}{{ end }}

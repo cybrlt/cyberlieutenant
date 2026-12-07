@@ -1,0 +1,29 @@
+<style>
+/* ===== MAROON variant (built on top of the sith layout) =====
+   block/stripes: deep maroon; readable text links: lighter rosewood */
+:root { --accent: #7d0a0a !important; --mar-text: #c9464f; }
+::selection { background: #7d0a0a; color: #f0e4e4; }
+.header__logo .logo {
+  color: #f0e4e4 !important;
+  box-shadow: 0 0 6px rgba(170, 30, 30, 0.75), 0 0 22px rgba(125, 10, 10, 0.55) !important;
+}
+.header__logo::after {
+  background-image: url('/images/sith/lieutenant.png'), url('/images/maroon/stripes.png') !important;
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .header__logo::after { background-image: url('/images/maroon/eye-tablet.png') !important; }
+}
+@media (max-width: 600px) {
+  .header__logo::after { background-image: url('/images/maroon/eye-mobile.png') !important; }
+}
+/* text in accent colour would be too dark on black -> lighter maroon */
+body a, body .post-title a, body .navigation-menu__inner a, body .read-more,
+body .preview-tags a, body .lang-switch a, body .tag-filter summary, body .footer .copyright a,
+body .post-tags a, body .post-content h1, body .post-content h2, body .post-content h3, body .post-content h4,
+body .post-title, body ul li::before, body .hanchor { color: var(--mar-text) !important; }
+h1, .post-title a { text-shadow: 0 0 10px rgba(170, 30, 30, 0.35) !important; }
+.preview-item:not(:last-child), .post:not(:last-of-type) { border-bottom-color: rgba(170, 30, 30, 0.35) !important; }
+.related-divider { background-color: rgba(170, 30, 30, 0.35) !important; }
+.tag-filter-list { border-color: rgba(170, 30, 30, 0.5) !important; }
+body .post-title a:hover, body .navigation-menu__inner a:hover, body .read-more:hover { color: #ffffff !important; }
+</style>

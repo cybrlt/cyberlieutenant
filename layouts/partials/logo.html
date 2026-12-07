@@ -1,0 +1,9 @@
+<a href="{{ if $.Site.Params.Logo.LogoHomeLink }}{{ $.Site.Params.Logo.LogoHomeLink }}{{else}}{{ $.Site.BaseURL }}{{ end }}">
+  <div class="logo">
+    {{- $t := $.Site.Params.Logo.logoText | default "Terminal" -}}
+    {{- $parts := split $t ":" -}}
+    {{- if eq (len $parts) 2 -}}
+      <span class="logo__a">{{ index $parts 0 }}</span><span class="logo__sep">:</span><span class="logo__b">{{ index $parts 1 }}</span>
+    {{- else -}}{{ $t }}{{- end -}}
+  </div>
+</a>

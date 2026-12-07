@@ -1,0 +1,20 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="copyright copyright--user">
+      <span>{{ with $.Site.Copyright }}{{ . | safeHTML }}{{ else }}© {{ now.Year }} Cyber Lieutenant{{ end }}</span>
+      <span>:: <a href="{{ "privacy/" | relLangURL }}">{{ i18n "privacy" }}</a></span>
+      <span>:: <a href="{{ "terms/" | relLangURL }}">{{ i18n "terms" }}</a></span>
+      <span>:: <a href="https://github.com/{{ $.Site.Params.githubUser }}" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+{{ $menu := resources.Get "js/menu.js" | js.Build }}
+{{ $cp := resources.Get "js/code.js" | js.Build }}
+
+{{ $bundle := slice $menu $cp | resources.Concat "bundle.js" | resources.Minify }}
+
+<script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
+
+<!-- Extended footer section-->
+{{ partial "extended_footer.html" . }}
