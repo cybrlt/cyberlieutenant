@@ -1,11 +1,18 @@
 {
   "name": "cyberlieutenant",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // only /api/* goes through the Worker; everything else is served straight from static files
+    "run_worker_first": ["/api/*"]
   },
-  // serve only on the real domain; turn off the *.workers.dev address and preview URLs
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cylt-eggs", "database_id": "a574afd5-d7dc-4b3c-a8e4-0bee96b635b0" }
+  ],
+  // serve only on the real domain; the *.workers.dev address and preview URLs stay off
   "routes": [
     { "pattern": "cyberlieutenant.com", "custom_domain": true },
     { "pattern": "www.cyberlieutenant.com", "custom_domain": true }

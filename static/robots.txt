@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Nothing to see in the bunker. Move along.
+Disallow: /bunker/
 
 Sitemap: https://cyberlieutenant.com/sitemap.xml

@@ -1,3 +1,4 @@
+<meta name="x-cylt-note" content="L3ZhdWx0Lw==">
 {{- $v := site.Params.themeVariant -}}{{- $sith := or (eq $v "sith") (eq $v "maroon") -}}{{- $dir := cond (eq $v "maroon") "maroon" "sith" -}}
 <link rel="icon" type="image/png" href="{{ if $sith }}/images/{{ $dir }}/favicon.png?v=5{{ else }}/favicon.png?v=2{{ end }}">
 <link rel="apple-touch-icon" href="{{ if $sith }}/images/{{ $dir }}/apple-touch-icon.png?v=5{{ else }}/apple-touch-icon.png?v=2{{ end }}">
@@ -607,4 +608,23 @@ body::after {
 <style>
 /* push Tags + language to the right edge (needs higher specificity than the li margin reset) */
 .navigation-menu__inner > li.dd--first { margin-left: auto !important; }
+</style>
+<style>
+/* easter eggs */
+.egg-toast {
+  position: fixed; right: 16px; bottom: 16px; z-index: 10000;
+  background: var(--background); color: var(--mar-text, var(--accent)) !important;
+  border: 1px solid rgba(170,30,30,.6); padding: 10px 14px; font-size: .85rem;
+  text-decoration: none !important; box-shadow: 0 0 16px rgba(125,10,10,.45);
+  transition: opacity .6s;
+}
+.egg-toast--out { opacity: 0; }
+.egg-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.egg-table th, .egg-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(170,30,30,.3); }
+.egg-table td:last-child, .egg-table th:last-child { text-align: right; }
+.sys-status { cursor: default; user-select: none; }
+/* konami: green mode for this visit */
+body.konami { --accent: #2ecc8f !important; --mar-text: #2ecc8f; }
+body.konami .header__logo .logo { background: #2ecc8f !important; color: #080809 !important; box-shadow: 0 0 6px rgba(46,204,143,.8), 0 0 22px rgba(46,204,143,.45) !important; }
+body.konami .header__logo::after { filter: hue-rotate(150deg) saturate(1.3); }
 </style>
