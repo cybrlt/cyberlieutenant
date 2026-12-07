@@ -1,3 +1,5 @@
 tagList = "Tag List"
 privacy = "Privacy"
 terms = "Terms"
+notFound = "Target not found. It was moved, deleted, or never existed."
+backToBase = "return to base"

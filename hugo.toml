@@ -17,6 +17,8 @@ summaryLength = 10
   githubUser = "cybrlt"
   # "maroon" = black + maroon, "sith" = black + red, "default" = original green
   themeVariant = "maroon"
+  # current station on the route, shown in the footer status line
+  station = "0 · BASE CAMP"
 
 [languages]
   [languages.en]

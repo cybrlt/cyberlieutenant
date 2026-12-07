@@ -1,5 +1,6 @@
 <footer class="footer">
   <div class="footer__inner">
+    <div class="sys-status" aria-hidden="true">SYS: ONLINE · MISSIONS: {{ len (where site.RegularPages "Type" "posts") }} · STATION: {{ site.Params.station | default "0 · BASE CAMP" }}</div>
     <div class="copyright copyright--user">
       <span>{{ with $.Site.Copyright }}{{ . | safeHTML }}{{ else }}© {{ now.Year }} Cyber Lieutenant{{ end }}</span>
       <span>:: <a href="{{ "privacy/" | relLangURL }}">{{ i18n "privacy" }}</a></span>

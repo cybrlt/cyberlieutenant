@@ -536,3 +536,41 @@ body, code, pre {
 .footer .copyright span { white-space: normal !important; }
 .footer .copyright { row-gap: 6px; }
 </style>
+<style>
+/* ===== RETRO EFFECTS ===== */
+/* 1. CRT scanlines over the whole page (soft) */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,0.16) 2px 4px);
+}
+/* 2. Logo glitch on hover */
+.header__logo .logo:hover > span { animation: cy-glitch .35s steps(2) 2; }
+@keyframes cy-glitch {
+  0%   { text-shadow: 3px 0 #00e5ff, -3px 0 #ff2a2a; transform: translate(1px,-1px); }
+  50%  { text-shadow: -3px 0 #00e5ff, 3px 0 #ff2a2a; transform: translate(-1px,1px); }
+  100% { text-shadow: none; transform: none; }
+}
+.header__logo .logo > span { display: inline-block; }
+/* 4. Terminal prompt + blinking cursor */
+.term-prompt { font-size: 0.8rem; opacity: 0.6; margin-bottom: 6px; }
+.term-prompt b { color: var(--mar-text, var(--accent)); font-weight: 400; }
+.term-cursor { color: var(--mar-text, var(--accent)); margin-left: 4px; animation: cy-blink 1s steps(1) infinite; text-shadow: none; }
+@keyframes cy-blink { 50% { opacity: 0; } }
+/* 6. Neon glow flicker on the logo (rare, gentle) */
+.header__logo .logo { animation: cy-flick 7s infinite; }
+@keyframes cy-flick {
+  0%, 88%, 90%, 93%, 100% { box-shadow: 0 0 6px rgba(170,30,30,.75), 0 0 22px rgba(125,10,10,.55); }
+  89%   { box-shadow: 0 0 2px rgba(170,30,30,.3), 0 0 6px rgba(125,10,10,.2); }
+  91.5% { box-shadow: 0 0 1px rgba(170,30,30,.25), 0 0 4px rgba(125,10,10,.15); }
+}
+/* 7. Footer status line */
+.sys-status { color: var(--mar-text, var(--accent)); font-size: 0.8rem; text-align: center; margin-bottom: 6px; letter-spacing: 0.5px; }
+.footer__inner { flex-direction: column !important; }
+/* 8. 404 */
+.err404 { padding: 30px 0; }
+.err404__big { font-family: 'Teko', sans-serif !important; font-weight: 600; font-size: clamp(44px, 9vw, 72px); line-height: 1; letter-spacing: 2px; margin: 4px 0 10px; color: var(--mar-text, var(--accent)); text-shadow: 0 0 14px rgba(170,30,30,.5); }
+/* respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .header__logo .logo, .header__logo .logo:hover > span, .term-cursor { animation: none !important; }
+}
+</style>
