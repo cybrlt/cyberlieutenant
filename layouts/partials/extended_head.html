@@ -599,3 +599,8 @@ body::after {
 .dd:hover .dd__menu, .dd:focus-within .dd__menu { display: block; }
 .dd:focus-visible .dd__btn { outline: 1px dashed var(--mar-text, var(--accent)); outline-offset: 3px; }
 </style>
+<style>
+/* Menu links without underline, like the hashtags; hover turns them white */
+.navigation-menu__inner a { text-decoration: none !important; }
+.navigation-menu__inner a:hover { color: #ffffff !important; }
+</style>
