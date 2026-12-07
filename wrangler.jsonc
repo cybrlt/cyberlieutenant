@@ -4,5 +4,12 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // serve only on the real domain; turn off the *.workers.dev address and preview URLs
+  "routes": [
+    { "pattern": "cyberlieutenant.com", "custom_domain": true },
+    { "pattern": "www.cyberlieutenant.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }
