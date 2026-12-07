@@ -574,3 +574,28 @@ body::after {
   .header__logo .logo, .header__logo .logo:hover > span, .term-cursor { animation: none !important; }
 }
 </style>
+<style>
+/* Nav option C: Tags ▾ and EN ▾ as compact dropdowns on the far right (open on hover or tap) */
+.dd { position: relative; cursor: pointer; outline: none; }
+.dd--first { margin-left: auto !important; }
+.dd__btn { color: var(--mar-text, var(--accent)); font-size: 0.85em; white-space: nowrap; }
+.dd__menu {
+  display: none; position: absolute; right: 0; top: 100%; z-index: 30;
+  list-style: none; margin: 0; padding: 14px 0 0 0;   /* padding keeps hover alive between button and menu */
+  min-width: 90px;
+}
+.dd__menu::before {
+  content: ""; position: absolute; inset: 8px 0 0 0;
+  background: var(--background); border: 1px solid rgba(170, 30, 30, 0.5);
+  z-index: -1;
+}
+.dd__menu li { padding: 4px 14px; margin: 0 !important; white-space: nowrap; }
+.dd__menu li:first-child { padding-top: 10px; }
+.dd__menu li:last-child { padding-bottom: 10px; }
+.dd__menu li::before { content: none !important; }
+.dd__menu a { color: var(--foreground) !important; text-decoration: none !important; }
+.dd__menu a:hover { color: var(--mar-text, var(--accent)) !important; }
+.dd__current { color: var(--mar-text, var(--accent)); font-weight: 700; }
+.dd:hover .dd__menu, .dd:focus-within .dd__menu { display: block; }
+.dd:focus-visible .dd__btn { outline: 1px dashed var(--mar-text, var(--accent)); outline-offset: 3px; }
+</style>

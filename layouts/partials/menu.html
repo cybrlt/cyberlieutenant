@@ -29,28 +29,29 @@
         {{ end }}
       {{ end }}
     {{ end }}
-    <li class="lang-switch">
-      {{- $page := . -}}
-      {{- range $.Site.Home.AllTranslations -}}
-        {{- $lang := .Language.Lang -}}
-        {{- if eq $lang $page.Language.Lang -}}
-          <span class="lang-current">{{ .Language.LanguageName }}</span>
-        {{- else -}}
+    {{- $page := . -}}
+    <li class="dd dd--first" tabindex="0">
+      <span class="dd__btn">{{ i18n "tagList" }} ▾</span>
+      <ul class="dd__menu">
+        {{ range $name, $taxonomy := $.Site.Taxonomies.tags }}
+          <li><a href="{{ (urlize (printf "tags/%s/" $name)) | absLangURL }}">#{{ $name }}</a></li>
+        {{ end }}
+      </ul>
+    </li>
+    <li class="dd" tabindex="0">
+      <span class="dd__btn">{{ $page.Language.LanguageName }} ▾</span>
+      <ul class="dd__menu">
+        {{- range $.Site.Home.AllTranslations -}}
+          {{- $lang := .Language.Lang -}}
           {{- $target := .RelPermalink -}}
           {{- range $page.Translations -}}{{- if eq .Language.Lang $lang -}}{{- $target = .RelPermalink -}}{{- end -}}{{- end -}}
-          <a href="{{ $target }}" hreflang="{{ $lang }}">{{ .Language.LanguageName }}</a>
+          {{- if eq $lang $page.Language.Lang -}}
+          <li><span class="dd__current">{{ .Language.LanguageName }}</span></li>
+          {{- else -}}
+          <li><a href="{{ $target }}" hreflang="{{ $lang }}">{{ .Language.LanguageName }}</a></li>
+          {{- end -}}
         {{- end -}}
-      {{- end -}}
-    </li>
-    <li class="tag-filter">
-      <details>
-        <summary>{{ i18n "tagList" }} ▾</summary>
-        <ul class="tag-filter-list">
-          {{ range $name, $taxonomy := $.Site.Taxonomies.tags }}
-            <li><a href="{{ (urlize (printf "tags/%s/" $name)) | absLangURL }}">#{{ $name }}</a></li>
-          {{ end }}
-        </ul>
-      </details>
+      </ul>
     </li>
   </ul>
 </nav>
