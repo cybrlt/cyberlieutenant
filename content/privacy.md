@@ -1,5 +1,6 @@
 ---
 title: "Privacy Policy"
+description: "Privacy policy of Cyber Lieutenant: no cookies, no tracking, no analytics."
 ---
 
 *Last updated: December 7, 2026*

@@ -1,5 +1,6 @@
 ---
 title: "Terms of Use"
+description: "Terms of use: educational content only. Test only systems you own or have written permission to test."
 ---
 
 *Last updated: December 7, 2026*

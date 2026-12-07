@@ -1,5 +1,7 @@
 ---
 title: "Mission 1: Registration Day"
+description: "Starting cybersecurity at 39: registering on TryHackMe, Hack The Box, PortSwigger and OverTheWire, and launching a learning-in-public pentesting blog."
+keywords: ["learn cybersecurity at 40", "career change into cybersecurity", "TryHackMe", "Hack The Box", "penetration testing for beginners"]
 date: 2026-12-07T09:00:00+02:00
 draft: false
 tags: ["mission", "setup"]

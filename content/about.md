@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Who is the Cyber Lieutenant: a Ukrainian veteran learning penetration testing from zero at 39. Why this blog exists and its rules of engagement."
 ---
 
 I'm the **Cyber Lieutenant**: a Ukrainian veteran who started learning cybersecurity from zero at 39, and does it in public.

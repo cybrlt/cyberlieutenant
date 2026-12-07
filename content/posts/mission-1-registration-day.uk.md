@@ -1,5 +1,7 @@
 ---
 title: "Місія 1: День реєстрації"
+description: "Почати кібербезпеку у 39: реєстрація на TryHackMe, Hack The Box, PortSwigger і OverTheWire та запуск публічного блогу про пентестинг."
+keywords: ["кібербезпека з нуля", "зміна кар'єри в IT", "TryHackMe", "Hack The Box", "пентест для початківців"]
 date: 2026-12-07T09:00:00+02:00
 draft: false
 tags: ["mission", "setup"]

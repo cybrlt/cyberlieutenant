@@ -1,5 +1,6 @@
 ---
 title: "The Route"
+description: "A realistic path from zero to penetration tester: Linux, networking, Python, web hacking, eJPT, Active Directory and OSCP, with timelines and resources."
 ---
 
 My realistic path from zero to penetration tester. No "hacker in 30 days", just stations, rough timelines and a clear "done when" for each one. It's paced for 8–12 hours a week alongside everything else in life, so the months are estimates, not deadlines.
