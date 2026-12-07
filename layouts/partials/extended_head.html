@@ -349,7 +349,7 @@ body, code, pre {
 
 <style>
 /* tablet + mobile keep their original static images */
-@media (max-width: 1024px) {
+@media (max-width: 600px) {
   .header__logo::after { animation: none !important; background-position: center !important; background-size: cover !important; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -439,3 +439,33 @@ body, code, pre {
 </style>
 
 {{ if eq site.Params.themeVariant "maroon" }}{{ partial "theme-maroon.html" . }}{{ end }}
+
+{{- $strip := cond $sith (printf "/images/%s/stripes.png" $dir) "/images/stripes.png" -}}
+{{- $ltimg := cond $sith "/images/sith/lieutenant.png" "/images/lieutenant.png" -}}
+<style>
+/* Half-window / tablet (601-1024px): same header as desktop -
+   full-size logo block + stripes filling the rest, lieutenant walking */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .header__logo { gap: 0 !important; }
+  .header__logo::after {
+    width: auto !important;
+    height: auto !important;
+    flex: 1 1 auto;
+    background-image: url('{{ $ltimg }}'), url('{{ $strip }}') !important;
+    background-size: auto 100%, cover !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: 0% 100%, center;
+    animation: lt-patrol 26s ease-in-out infinite alternate;
+  }
+  .header__logo .logo {
+    box-sizing: border-box;
+    width: 202px;
+    height: 73px;
+    justify-content: space-between !important;
+    align-items: center;
+    font-size: 88px !important;
+    letter-spacing: 1px !important;
+    padding: 14px 6px 0 4px !important;
+  }
+}
+</style>
