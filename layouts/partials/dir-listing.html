@@ -1,0 +1,33 @@
+{{- /* Apache-style "Index of" listing. Context: dict "pages" <pages> "path" "/missions/" "ctx" . */ -}}
+{{- $pages := .pages -}}
+<div class="dirlist">
+  <h2 class="dirlist__title">Index of {{ .path }}</h2>
+  <table class="dirlist__table">
+    <thead>
+      <tr><th class="dl-ico"></th><th>Name</th><th class="dl-date">Last modified</th><th class="dl-size">Size</th><th class="dl-desc">Description</th></tr>
+      <tr class="dl-rule"><th colspan="5"></th></tr>
+    </thead>
+    <tbody>
+      <tr class="dl-parent">
+        <td class="dl-ico">[DIR]</td>
+        <td><a href="{{ "/" | relLangURL }}">Parent Directory</a></td>
+        <td class="dl-date"></td><td class="dl-size">-</td><td class="dl-desc"></td>
+      </tr>
+      {{- range $pages }}
+      {{- $kb := div (float (len .RawContent)) 1024.0 }}
+      <tr>
+        <td class="dl-ico">[TXT]</td>
+        <td class="dl-name">
+          <a href="{{ .RelPermalink }}">{{ .File.ContentBaseName }}.md</a>
+          <span class="dl-mtitle">{{ .Title }}</span>
+        </td>
+        <td class="dl-date">{{ .Date.Format "02-Jan-2006 15:04" }}</td>
+        <td class="dl-size">{{ printf "%.1fK" $kb }}</td>
+        <td class="dl-desc">{{ .Title }}{{ with .Params.tags }} <span class="dl-tags">{{ range . }}<a href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a> {{ end }}</span>{{ end }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  <hr class="dirlist__rule">
+  <address class="dirlist__sig">CYLT/1.0 Server at cyberlieutenant.com Port 443</address>
+</div>

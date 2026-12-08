@@ -15,33 +15,7 @@
     {{ end }}
     {{ $paginator := .Paginate (where $PageContext.RegularPages "Type" $contentTypeName) }}
 
-    {{ range $paginator.Pages }}
-      <article class="post on-list preview-item">
-        <div class="preview-meta">
-          {{- if .Date -}}
-            <div class="preview-date">{{ .Date.Format "2006.01.02" }}</div>
-          {{- end -}}
-          {{ if .Params.tags }}
-            <div class="preview-tags">
-              {{ range .Params.tags }}
-                <div><a href="{{ (urlize (printf "tags/%s/" . )) | absLangURL }}">#{{ . }}</a></div>
-              {{ end }}
-            </div>
-          {{ end }}
-        </div>
-        <div class="preview-body">
-          <h2 class="post-title">
-            <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
-          </h2>
-          <div class="post-content">
-            <p>{{ delimit (first 24 .PlainWords) " " }}...</p>
-          </div>
-          <div>
-            <a class="read-more button inline" href="{{ .RelPermalink }}">[{{ $.Site.Params.ReadMore }}]</a>
-          </div>
-        </div>
-      </article>
-    {{ end }}
+    {{ partial "dir-listing.html" (dict "pages" $paginator.Pages "path" "/missions/") }}
 
     {{ partial "pagination.html" . }}
   </div>

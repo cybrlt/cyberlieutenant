@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ with .Content }}
+    <div class="index-content">
+      {{ . }}
+    </div>
+  {{ end }}
+  <div class="posts">
+    {{ $path := cond (eq .Kind "term") (printf "/tags/%s/" (urlize .Title)) (printf "/%s/" (cond (eq .Section "posts") "missions" .Section)) }}
+    {{ partial "dir-listing.html" (dict "pages" .Paginator.Pages "path" $path) }}
+    {{ partial "pagination.html" . }}
+  </div>
+{{ end }}
