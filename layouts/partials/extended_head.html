@@ -656,3 +656,13 @@ body.konami .header__logo::after { filter: hue-rotate(150deg) saturate(1.3); }
   .dl-date { font-size: .78rem; }
 }
 </style>
+<style>
+/* Index of: no grid, like the real Apache listing (override the theme's table borders) */
+.dirlist__table, .dirlist__table thead, .dirlist__table tbody, .dirlist__table tr,
+.dirlist__table th, .dirlist__table td { border: 0 !important; background: none !important; }
+.dirlist__table th { text-transform: none !important; letter-spacing: 0 !important; }
+.dirlist__table .dl-rule th { border-bottom: 1px solid rgba(214,214,214,.35) !important; }
+.dirlist__rule { border: 0 !important; border-top: 1px solid rgba(214,214,214,.35) !important; background: none !important; height: 0; }
+.dl-name a { white-space: nowrap; }
+@media (max-width: 700px) { .dl-name a { white-space: normal; word-break: break-all; } }
+</style>
