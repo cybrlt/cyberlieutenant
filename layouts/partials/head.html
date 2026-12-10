@@ -2,14 +2,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="{{ if .IsHome }}{{ $.Site.Params.description | default $.Site.Params.Subtitle }}{{ else if .Description }}{{ .Description | plainify }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}" />
 <meta name="keywords" content="{{ with .Params.Keywords }}{{ delimit . ", " }}{{ else }}{{ $.Site.Params.Keywords }}{{ end }}" />
-{{ if .Params.noindex }}
-  {{ if or (eq (.Param "noindex") true) (eq (.Param "noindex") "true") }}
-    <meta name="robots" content="noindex" />
-  {{ end }}
+{{- /* SEO: tag pages and the missions list repeat the home listing, so they are kept out of the index */ -}}
+{{- $isTagPage := in (slice "taxonomy" "term") .Kind -}}
+{{- $isPostsList := and (eq .Kind "section") (eq .Section "posts") -}}
+{{ if or (eq (.Param "noindex") true) (eq (.Param "noindex") "true") }}
+  <meta name="robots" content="noindex" />
+{{ else if $isTagPage }}
+  <meta name="robots" content="noindex, follow" />
 {{ else }}
   <meta name="robots" content="index, follow, max-image-preview:large" />
 {{ end }}
-<link rel="canonical" href="{{ .Permalink }}" />
+<link rel="canonical" href="{{ if $isPostsList }}{{ .Site.Home.Permalink }}{{ else }}{{ .Permalink }}{{ end }}" />
 {{- /* hreflang: tell search engines the EN / UA / RU versions belong together */ -}}
 {{ if .IsTranslated }}
 <link rel="alternate" hreflang="{{ .Site.Params.hreflang | default .Language.Lang }}" href="{{ .Permalink }}" />

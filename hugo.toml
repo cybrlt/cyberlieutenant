@@ -6,6 +6,17 @@ defaultContentLanguageInSubdir = false
 pagination.pagerSize = 5
 summaryLength = 10
 
+# only tags (no empty /categories/ pages)
+[taxonomies]
+  tag = "tags"
+
+# one RSS feed per language (home only); no feeds for sections/tags
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
 [markup.goldmark.renderer]
   unsafe = true
 

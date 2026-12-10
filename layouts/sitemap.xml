@@ -1,0 +1,20 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- /* only pages that should be indexed: no tag pages, no missions list (same as home), no noindex pages */ -}}
+  {{- range .Pages }}
+  {{- $skip := or (in (slice "taxonomy" "term") .Kind) (and (eq .Kind "section") (eq .Section "posts")) .Sitemap.Disable (eq (.Param "noindex") true) }}
+  {{- if and .Permalink (not $skip) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+    {{- if .IsTranslated }}
+    {{- range .AllTranslations }}
+    <xhtml:link rel="alternate" hreflang="{{ .Site.Params.hreflang | default .Language.Lang }}" href="{{ .Permalink }}"/>
+    {{- end }}
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>
